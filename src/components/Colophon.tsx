@@ -22,12 +22,12 @@ const profiles = [
   { key: "Resume", href: site.links.resume, label: site.links.resumeLabel },
 ];
 
-/** Act 07. The last frame: the address, then the profiles, then the colophon. */
+/** Act 06. The last frame: the address, then the profiles, then the colophon. */
 export default function Colophon() {
   const year = new Date().getFullYear();
 
   return (
-    <Scene id="contact" act="contact" num="07" title="Get in Touch" len="60vh">
+    <Scene id="contact" act="contact" num="06" title="Get in Touch" len="60vh">
       <div className="spread">
         <a
           className="colophon__mail"

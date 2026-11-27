@@ -3,7 +3,7 @@ import { box, circle, down, line, type Figure as FigureData } from "@/lib/figure
 import type { Project } from "@/types";
 
 /**
- * The plate that arrives first in a chapter of act 04: a schematic of what the
+ * The plate that arrives first in a chapter of act 03: a schematic of what the
  * project is made of, drawn from its own vocabulary — the title and the tags in
  * projects.json. Keyed by project id, because each drawing is laid out by hand.
  *

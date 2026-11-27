@@ -12,7 +12,7 @@ const roles = [...(workData as WorkExperience[])].sort(byStartDesc);
 const COUNT = roles.length;
 
 /**
- * Act 02. The record runs sideways: the frame holds still, one panel per position
+ * Act 01. The record runs sideways: the frame holds still, one panel per position
  * slides under it, and the vertical scroll is the hand that moves it. Panels are
  * exactly one frame wide and the travel is measured from the track, so every step
  * lands a card flush with the frame instead of drifting across it.
@@ -57,7 +57,7 @@ export default function TrackRecord() {
     <Scene
       id="track-record"
       act="track"
-      num="02"
+      num="01"
       title="Professional Experience"
       meta={`${COUNT} roles`}
       len="560vh"

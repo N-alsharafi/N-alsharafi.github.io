@@ -12,14 +12,14 @@ function digits(value: string, from: number) {
 }
 
 /**
- * Act 03. A single record assembles itself: date, degree, then the two measured
+ * Act 02. A single record assembles itself: date, degree, then the two measured
  * facts and the coursework, each digit and chip arriving in turn.
  */
 export default function Education() {
   return (
-    <Scene id="education" act="edu" num="03" title="Education" len="260vh">
+    <Scene id="education" act="edu" num="02" title="Education" len="260vh">
       <span className="ghost ghost--tr" aria-hidden="true">
-        03
+        02
       </span>
 
       <div className="edu">

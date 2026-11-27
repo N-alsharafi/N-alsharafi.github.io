@@ -5,7 +5,6 @@ import Colophon from "@/components/Colophon";
 import Education from "@/components/Education";
 import Masthead from "@/components/Masthead";
 import Missions from "@/components/Missions";
-import Practice from "@/components/Practice";
 import Rail from "@/components/Rail";
 import SelectedWork from "@/components/SelectedWork";
 import TopBar from "@/components/TopBar";
@@ -42,14 +41,13 @@ export default function App() {
 
   return (
     <>
-      <a className="skip" href="#practice">
+      <a className="skip" href="#track-record">
         Skip to content
       </a>
       <TopBar sections={SECTIONS} active={active} theme={theme} onToggleTheme={toggle} />
       <Rail sections={SECTIONS} active={active} />
       <main className="main">
         <Masthead />
-        <Practice />
         <TrackRecord />
         <Education />
         <SelectedWork />

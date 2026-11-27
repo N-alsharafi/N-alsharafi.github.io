@@ -26,7 +26,7 @@ const facets = Array.from(tagCounts)
 const clamp01 = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
 
 /**
- * Act 05, the contact sheet. Projects run as a strip past a fixed light line —
+ * Act 04, the contact sheet. Projects run as a strip past a fixed light line —
  * the nearest one sharpens, its record assembles on the left, and the rest stay
  * legible as a catalogue. Rows are buttons: in the staged reading they scroll
  * the strip to themselves, otherwise they just select.
@@ -79,7 +79,7 @@ export default function Archive() {
     <Scene
       id="archive"
       act="archive"
-      num="05"
+      num="04"
       title="Archive"
       meta={`${projects.length} projects`}
       len="480vh"

@@ -27,19 +27,5 @@
     "emailUser": "nuh.alsharafi",
     "emailDomain": "gmail.com"
   },
-  "practice": [
-    {
-      "title": "Software Development",
-      "body": "Building applications with a focus on clean, maintainable code using modern technologies and best practices."
-    },
-    {
-      "title": "Machine Learning & NLP",
-      "body": "Developing machine learning solutions with emphasis on natural language processing, transformers, and deep learning models."
-    },
-    {
-      "title": "Academic Research",
-      "body": "Conducting research in computer science, data analysis, and applying computational methods to solve real-world problems."
-    }
-  ],
   "colophon": "React, TypeScript, hand-written CSS. Content served from five JSON files."
 }

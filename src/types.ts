@@ -60,6 +60,5 @@ export interface Site {
     emailUser: string;
     emailDomain: string;
   };
-  practice: { title: string; body: string }[];
   colophon: string;
 }

@@ -8,14 +8,14 @@ import type { SideMission } from "@/types";
 const missions = missionsData as SideMission[];
 
 /**
- * Act 06. The side missions step through the frame one at a time, entering and
+ * Act 05. The side missions step through the frame one at a time, entering and
  * leaving sideways so the act reads as a sideways advance.
  */
 export default function Missions() {
   return (
-    <Scene id="missions" act="missions" num="06" title="Side Missions" meta={`${missions.length} entries`} len="560vh">
+    <Scene id="missions" act="missions" num="05" title="Side Missions" meta={`${missions.length} entries`} len="560vh">
       <span className="ghost ghost--tr" aria-hidden="true">
-        06
+        05
       </span>
 
       <div className="missions">

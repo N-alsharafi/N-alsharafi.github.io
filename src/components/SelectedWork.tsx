@@ -12,13 +12,13 @@ const selected = (projectsData as Project[]).filter((project) => project.feature
 const COUNT = selected.length;
 
 /**
- * Act 04, the movie. One frame, six chapters: the paper turns to ink as the act
+ * Act 03, the movie. One frame, six chapters: the paper turns to ink as the act
  * begins, then each project is cut in on the same stage — art first, then the
  * title, the tag row and finally the write-up, in place.
  */
 export default function SelectedWork() {
   return (
-    <Scene id="work" act="movie" num="04" title="Featured Projects" meta={`${COUNT} selected`} len="860vh">
+    <Scene id="work" act="movie" num="03" title="Featured Projects" meta={`${COUNT} selected`} len="860vh">
       <div className="movie__veil" aria-hidden="true" />
 
       <div className="movie">

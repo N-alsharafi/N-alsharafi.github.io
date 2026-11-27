@@ -551,6 +551,12 @@ button {
   display: block;
 }
 
+/* The oversized act numerals stay in the markup but are never shown. */
+.ghost,
+.role__ghost {
+  visibility: hidden;
+}
+
 /* --- shared spread ------------------------------------------------------- */
 /* The index and contact acts hold a document in one frame: a text column and a
    standing element beside it, composed rather than a fragment floating in it. */
@@ -687,10 +693,10 @@ button {
   object-position: 50% 50%;
 }
 
-/* --- 06 · side missions --------------------------------------------------- */
-/* Five entries stand in the frame; the scroll moves the light down them. Sizes
-   are set so all five fit the act body with air around them: the earlier scale
-   came to ~775px in a 755px frame and pushed the first entry out of the top. */
+/* --- 05 · side missions --------------------------------------------------- */
+/* The entries stand in the frame; the scroll moves the light down them. Sizes
+   are set so they fit the act body with air around them: the earlier scale came
+   to ~775px in a 755px frame and pushed the first entry out of the top. */
 
 .mission {
   display: grid;
@@ -775,7 +781,7 @@ button {
 }
 
 @media (max-width: 63.99rem) {
-  /* five entries have to fit one phone frame: the numeral goes above the entry
+  /* the entries have to fit one phone frame: the numeral goes above the entry
      so the text gets the full width instead of wrapping into extra lines */
   .is-staged .act--missions .mission {
     grid-template-columns: minmax(0, 1fr);
@@ -875,224 +881,7 @@ button {
   text-transform: uppercase;
 }
 
-/* --- 01 · practice ------------------------------------------------------- */
-/* A long pin over a single frame, in the shape the Porsche Motorsport site uses
-   for its own scenes: the frame stays, the content is chaptered, and the art is
-   drawn by the scroll instead of playing as video.
-
-   The index in the margin names all three areas at once, so nothing has to be
-   discovered by scrolling past it. Each plate holds one technical figure of its
-   area (see AreaPlate), drawn by the scroll — see the figure block in index.css. */
-
-.sheet {
-  display: grid;
-  gap: 1.5rem;
-}
-
-.gauge,
-.plates,
-.brief__rule {
-  display: none;
-}
-
-.brief {
-  padding-block: 1.4rem;
-  border-top: 1px solid hsl(var(--rule));
-}
-
-.brief__num {
-  margin: 0;
-  color: hsl(var(--accent));
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-}
-
-.brief__title {
-  margin: 0.35rem 0 0.5rem;
-  font-size: clamp(1.35rem, 2.6vw, 2rem);
-}
-
-.brief__body {
-  margin: 0;
-  max-width: 62ch;
-  color: hsl(var(--muted));
-}
-
-.plate__tag {
-  color: hsl(var(--muted));
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-}
-
-.is-staged .act--practice .sheet {
-  position: absolute;
-  inset: 0;
-  grid-template-columns: clamp(10.5rem, 17%, 15rem) minmax(0, 1fr) clamp(15rem, 27%, 21rem);
-  grid-template-rows: minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 3.5rem);
-}
-
-/* the index of areas */
-.is-staged .gauge {
-  display: block;
-  min-height: 0;
-}
-
-.is-staged .gauge__ticks {
-  display: grid;
-  align-content: center;
-  gap: 2rem;
-  height: 100%;
-}
-
-.is-staged .gauge__ticks li {
-  --d: calc(var(--in, 1) * (1 - var(--out, 0)));
-  display: grid;
-  gap: 0.12rem;
-  opacity: calc(0.45 + 0.55 * var(--d));
-  color: color-mix(in oklab, hsl(var(--accent)) calc(var(--d) * 100%), hsl(var(--muted)));
-}
-
-.is-staged .gauge__num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-}
-
-.is-staged .gauge__label {
-  font-size: 0.92rem;
-  line-height: 1.3;
-}
-
-/* the write-up */
-.is-staged .briefs {
-  position: relative;
-  min-height: 0;
-}
-
-.is-staged .briefs .brief {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.85rem;
-  border: 0;
-  padding: 0;
-}
-
-.is-staged .brief__title {
-  margin: 0;
-  max-width: 20ch;
-  font-size: clamp(1.9rem, 4vw, 3.2rem);
-  line-height: 1.04;
-}
-
-.is-staged .brief__rule {
-  display: block;
-  width: min(14rem, 46%);
-  height: 1px;
-  background: hsl(var(--accent));
-  transform: scaleX(var(--in, 1));
-  transform-origin: 0 50%;
-}
-
-.is-staged .brief__body {
-  max-width: 44ch;
-  font-size: 1.02rem;
-  line-height: 1.55;
-}
-
-.is-staged .brief .ghost {
-  top: -6vh;
-  right: auto;
-  left: -0.12em;
-  font-size: clamp(6rem, 17vw, 13rem);
-}
-
-/* the plate: one technical figure, drawn by the scroll */
-.is-staged .plates {
-  position: relative;
-  display: block;
-  min-height: 0;
-}
-
-.is-staged .plates .plate {
-  /* how far through its own third of the act this plate is: the drawing hand
-     runs across the chapter, not across the fade */
-  --local: clamp(0, calc((var(--sp, 0) - var(--i, 0) / 3) * 3), 1);
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.75rem;
-  margin: 0;
-}
-
-/* the plate holds the figure at its own 4:5, inside the column */
-.is-staged .plates .plate .fig-frame {
-  width: 100%;
-  max-height: 100%;
-  aspect-ratio: 4 / 5;
-}
-
-.is-staged .plate__tag {
-  text-align: right;
-}
-
-@media (max-width: 63.99rem) {
-  .is-staged .act--practice .sheet {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) 42%;
-    gap: 1rem;
-  }
-
-  .is-staged .act--practice .gauge {
-    display: none;
-  }
-
-  .is-staged .briefs .brief {
-    justify-content: center;
-  }
-
-  .is-staged .brief__title {
-    font-size: clamp(1.6rem, 7.2vw, 2.4rem);
-  }
-
-  .is-staged .brief__body {
-    max-width: 100%;
-  }
-
-  .is-staged .brief .ghost {
-    display: none;
-  }
-
-  .is-staged .plates .plate {
-    justify-content: flex-start;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  /* the frame takes the figure's own proportion instead of standing wider than
-     it, so the drawing fills the plate and the mat stays even */
-  .is-staged .plates .plate .fig-frame {
-    flex: 1;
-    width: auto;
-    max-width: 100%;
-    min-height: 0;
-  }
-
-  /* the frame is centred here, so the caption is too, instead of hanging off
-     the shell's right edge with the frame nowhere near it */
-  .is-staged .plate__tag {
-    text-align: center;
-  }
-}
-
-/* --- 02 · experience ----------------------------------------------------- */
+/* --- 01 · experience ----------------------------------------------------- */
 /* The record runs sideways: the frame holds still, a track of role cards slides
    under it, and the vertical scroll is the hand that moves it. The travel is one
    measurement — track width minus rail width — so the last card lands flush with
@@ -1338,7 +1127,7 @@ button {
   }
 }
 
-/* --- 03 · education ------------------------------------------------------ */
+/* --- 02 · education ------------------------------------------------------ */
 
 .edu__when {
   display: flex;
@@ -1508,7 +1297,7 @@ button {
   text-transform: uppercase;
 }
 
-/* --- 04 · the movie ------------------------------------------------------ */
+/* --- 03 · the movie ------------------------------------------------------ */
 
 /* the act plays inverted: paper turns ink, ink turns paper */
 html.is-staged .scene--movie {
@@ -1734,7 +1523,7 @@ html.is-staged .chapter__links {
   text-transform: uppercase;
 }
 
-/* --- 05 · archive -------------------------------------------------------- */
+/* --- 04 · archive -------------------------------------------------------- */
 
 .chip {
   padding: 0.25rem 0.6rem;
@@ -1944,7 +1733,7 @@ html.is-staged .chapter__links {
   color: hsl(var(--muted));
 }
 
-/* --- 07 · contact -------------------------------------------------------- */
+/* --- 06 · contact -------------------------------------------------------- */
 /* The closing frame is a spread like the opening one: the address on the left,
    the profiles standing on the right, the colophon along the foot. The three
    profiles are one list, not three columns — as columns they sat at different
