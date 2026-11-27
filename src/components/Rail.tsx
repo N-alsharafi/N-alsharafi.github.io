@@ -54,8 +54,17 @@ export default function Rail({ sections, active }: { sections: SectionRef[]; act
     [],
   );
 
+  // the experience act draws a full-bleed band across the rail's column, so the
+  // rail gets out of its way for the length of that act
+  const off = active === "track-record";
+
   return (
-    <nav className="rail" aria-label="Reading progress" ref={ref}>
+    <nav
+      className={off ? "rail is-off" : "rail"}
+      aria-label="Reading progress"
+      aria-hidden={off || undefined}
+      ref={ref}
+    >
       <div className="rail__track" aria-hidden="true">
         <div className="rail__fill" />
       </div>
