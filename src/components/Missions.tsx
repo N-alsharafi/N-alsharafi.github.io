@@ -8,12 +8,20 @@ import type { SideMission } from "@/types";
 const missions = missionsData as SideMission[];
 
 /**
- * Act 05. The side missions step through the frame one at a time, entering and
- * leaving sideways so the act reads as a sideways advance.
+ * Width of one crossfade, as a fraction of the act's pinned scroll.
+ *
+ * At this act's length that is ~110px - about one wheel notch, so the light
+ * hands over between entries across a gesture instead of jumping between them.
+ */
+const STEP_FADE = 0.12;
+
+/**
+ * Act 05. Both missions stand in the frame; the scroll moves the light down
+ * them. Two short entries, so the act buys half a screen per entry and no more.
  */
 export default function Missions() {
   return (
-    <Scene id="missions" act="missions" num="05" title="Side Missions" meta={`${missions.length} entries`} len="560vh">
+    <Scene id="missions" act="missions" num="05" title="Side Missions" meta={`${missions.length} entries`} len="100vh">
       <span className="ghost ghost--tr" aria-hidden="true">
         05
       </span>
@@ -24,8 +32,8 @@ export default function Missions() {
             className="mission"
             key={mission.id}
             data-step
-            data-at={seq(index, missions.length, 0.05)}
-            data-fade="0.05"
+            data-at={seq(index, missions.length, STEP_FADE)}
+            data-fade={String(STEP_FADE)}
           >
             <p className="mission__num num">
               {pad(index + 1)} / {pad(missions.length)}
