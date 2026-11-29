@@ -3,9 +3,9 @@ import type { CSSProperties, ReactNode } from "react";
 /**
  * One act of the scroll stage.
  *
- * `data-scene` marks the pinned region and `--len` is the scroll distance the
- * act owns beyond the first viewport. The stage inside is sticky, so the act's
- * content changes in place instead of scrolling past — see lib/stage.ts.
+ * `data-scene` marks the act and `--len` is the scroll distance it owns beyond
+ * the first viewport. The stage inside is sticky, so the act's content changes
+ * in place instead of scrolling past - see lib/stage.ts.
  */
 export default function Scene({
   id,

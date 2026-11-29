@@ -54,9 +54,9 @@ export default function Rail({ sections, active }: { sections: SectionRef[]; act
     [],
   );
 
-  // the experience act draws a full-bleed band across the rail's column, so the
-  // rail gets out of its way for the length of that act
-  const off = active === "track-record";
+  // the experience band and the orbit both run full-bleed across the rail's
+  // column, so the rail gets out of their way for the length of those acts
+  const off = active === "track-record" || active === "work";
 
   return (
     <nav

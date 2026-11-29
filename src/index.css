@@ -830,6 +830,7 @@ button {
    two — components/Figure writes the first, each act writes the second. */
 
 .fig-frame {
+  display: block;
   --fig-edge: hsl(var(--rule));
   --fig-rule: hsl(var(--rule) / 0.4);
   padding: clamp(0.7rem, 2.2vh, 1.25rem);
@@ -881,7 +882,7 @@ button {
   list-style: none;
 }
 
-.fig-list li {
+.fig-list > * {
   padding-block: 0.55rem;
   border-top: 1px solid hsl(var(--rule));
   color: hsl(var(--muted));
@@ -1333,7 +1334,7 @@ html:not(.is-staged) .band__track > li:not([data-copy="0"]) {
   text-transform: uppercase;
 }
 
-.tags li {
+.tags > * {
   padding: 0.2rem 0.5rem;
   border: 1px solid hsl(var(--rule));
   color: hsl(var(--muted));
@@ -1349,215 +1350,289 @@ html:not(.is-staged) .band__track > li:not([data-copy="0"]) {
   text-transform: uppercase;
 }
 
-/* --- 03 · the movie ------------------------------------------------------ */
+/* --- 03 · featured projects ---------------------------------------------- */
+/* The featured projects orbit the machine that turned them out. A laptop sits
+   at the centre, its screen drawing whichever project the pointer is on; the
+   projects ride the rings as numbered dots, newest nearest the machine, so the
+   years read outward. A dot opens its write-up on the side that faces the
+   centre, and clicking one pins it there. The act never pins, so it costs the
+   page the frame it shows and no more. */
 
-/* the act plays inverted: paper turns ink, ink turns paper */
-html.is-staged .scene--movie {
-  /* colour is inherited as a resolved value, so the inverted act has to state
-     it itself — redefining the token alone would not reach the chapters */
-  color: hsl(var(--ink));
-  --ink: 38 25% 91%;
-  --paper: 30 8% 7%;
-  --muted: 35 9% 58%;
-  --rule: 30 8% 22%;
-  --accent: 18 70% 62%;
-}
-
-.movie__veil {
-  display: none;
-}
-
-html.is-staged .movie__veil {
-  display: block;
-  position: absolute;
-  inset: -12rem -50vw;
-  z-index: 0;
-  background: hsl(var(--paper));
-  opacity: clamp(0, calc(var(--sp, 0) * 120), 1);
-  pointer-events: none;
-}
-
-html.is-staged .act--movie {
-  z-index: 1;
-}
-
-.movie__hud {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  margin-bottom: 1.5rem;
-  color: hsl(var(--muted));
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-html.is-staged .movie__hud {
-  position: absolute;
-  top: 0;
-  right: 0;
-  margin: 0;
-}
-
-.movie__count {
-  margin: 0;
-  /* --paper is the veil's own colour inside this act, so the counter reads in
-     --ink, which is the light one here */
-  color: hsl(var(--ink));
-}
-
-.movie__count .roll {
-  min-width: 1.6ch;
-  text-align: right;
-}
-
-.movie__reel {
-  display: flex;
-  gap: 0.3rem;
-  align-items: center;
-}
-
-.movie__tick {
-  --d: calc(var(--j, 0) - var(--sp, 0) * (var(--n, 1) - 1));
-  --ad: max(var(--d), calc(-1 * var(--d)));
-  width: 1.1rem;
-  height: 2px;
-  opacity: clamp(0.35, calc(1.35 - var(--ad) * 1.1), 1);
-  background: color-mix(in oklab, hsl(var(--accent)) calc((1 - clamp(0, var(--ad), 1)) * 100%), hsl(var(--rule)));
-}
-
-/* the chapters stack in the document; only a staged act pins them in one frame */
-html.is-staged .movie__frame {
-  position: absolute;
-  inset: 0;
-}
-
-.chapter {
+.orbit {
   position: relative;
-  padding-block: 1.5rem 0;
+  /* the screen carries a finer mesh of its own; the sheet has no frame any
+     more, so the token that draws it lives here instead */
+  --fig-rule: hsl(var(--rule) / 0.4);
+  height: 100%;
+  /* full-bleed, like the experience band: the orbit is the frame here, not a
+     sheet inside one */
+  margin-inline: calc(50% - 50vw);
 }
 
+/* the act is one frame, and the orbit is all of it below the header. It carries
+   the rings and the machine, so on a phone - where the projects list out below
+   it and make the orbit taller than the sheet - they stay on the sheet */
+.orbit__field {
+  position: relative;
+  height: 100%;
+  min-height: min(56vh, 30rem);
+}
 
-html.is-staged .chapter {
+/* the orbit runs to the bottom of the frame, so this act keeps no bottom pad */
+html.is-staged .scene--work .stage {
+  padding-bottom: 0;
+}
+
+.orbit__rings,
+.orbit__nodes {
   position: absolute;
   inset: 0;
-  display: block;
-  padding: 0;
-  will-change: clip-path, opacity;
 }
 
-
-/* the chapter's plate: a schematic of what the project is made of */
-.chapter__plate {
-  margin-top: 1rem;
-  color: hsl(var(--muted));
-}
-
-.chapter__plate .fig-frame {
-  width: min(20rem, 100%);
-  aspect-ratio: 4 / 5;
-}
-
-/* this act plays on ink, so its figure rules itself in ink rather than in
-   --rule, which is a dark grey here */
-.scene--movie .fig-frame {
-  --fig-edge: hsl(var(--ink) / 0.18);
-  --fig-rule: hsl(var(--ink) / 0.07);
-}
-
-html.is-staged .chapter__plate {
+.orbit__rings span {
   position: absolute;
-  top: 7%;
-  right: 0;
-  width: min(30vw, 21rem);
-  margin: 0;
-  /* the plate's own entry is the drawing hand for the figure inside it */
-  --local: var(--in, 1);
-  will-change: opacity;
+  border: 1px solid hsl(var(--rule) / 0.7);
+  border-radius: 50%;
 }
 
-html.is-staged .chapter__plate .fig-frame {
-  width: 100%;
-  height: 100%;
+.orbit__rings span:nth-child(1) {
+  inset: 6% 8%;
+  transform: rotate(-4deg);
 }
 
-html.is-staged .chapter__num {
+.orbit__rings span:nth-child(2) {
+  inset: 18% 20%;
+  border-style: dashed;
+  transform: rotate(3deg);
+}
+
+.orbit__rings span:nth-child(3) {
+  inset: 30% 32%;
+  transform: rotate(-7deg);
+}
+
+.orbit__hub {
   position: absolute;
-  top: -3vh;
-  left: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(6rem, 20vw, 16rem);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: hsl(var(--paper));
-  opacity: 0.055;
-  transform: translate3d(0, calc((var(--sp, 0) - 0.5) * -8vh), 0);
+  top: 50%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: min(26%, 18rem);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.35s var(--ease);
 }
 
-html.is-staged .chapter__title {
-  position: absolute;
-  top: 6%;
-  left: 0;
-  max-width: 20ch;
-  font-size: clamp(2rem, 5.6vw, 4.4rem);
-  line-height: 1;
+/* the machine is the control that opens a record: it says so under the pointer */
+.orbit__hub:disabled {
+  cursor: default;
 }
 
-html.is-staged .chapter__meta {
-  position: absolute;
-  top: 30%;
-  left: 0;
-  margin: 0;
-  color: hsl(var(--muted));
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.orbit__hub:not(:disabled):hover .hub__screen,
+.orbit__hub:not(:disabled):focus-visible .hub__screen {
+  border-color: hsl(var(--accent));
 }
 
-html.is-staged .chapter__tags {
-  position: absolute;
-  top: 36%;
-  left: 0;
-  right: 0;
-  max-width: 34rem;
-}
-
-html.is-staged .chapter .prose {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 0;
-  max-width: min(42rem, 54%);
-  max-height: 52vh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  font-size: 0.95rem;
-  line-height: 1.55;
-}
-
-html.is-staged .chapter__links {
-  position: absolute;
-  right: 0;
-  bottom: 2.5rem;
-  justify-content: flex-end;
-}
-
-.chapter__num {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.14em;
+.orbit__hub:not(:disabled):hover .hub__hint {
   color: hsl(var(--accent));
 }
 
-.chapter__title {
-  margin-top: 0.4rem;
-  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+.hub__screen {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: clamp(0.35rem, 1.1vh, 0.7rem);
+  overflow: hidden;
+  border: 1px solid hsl(var(--rule));
+  background-color: hsl(var(--paper));
+  /* a finer grid than the sheet it stands on, so the screen reads as a screen */
+  background-image:
+    linear-gradient(var(--fig-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fig-rule) 1px, transparent 1px);
+  background-size: 1rem 1rem;
 }
 
-.chapter__meta {
+/* the drawing arrives a stroke at a time; the card's plate is keyed by project,
+   so moving between dots remounts it and replays the hand */
+.orbit__art .fig [data-draw] {
+  animation: orbit-draw 0.5s var(--ease) both;
+  animation-delay: calc(var(--ci, 0) * 45ms);
+}
+
+.orbit__art .fig text {
+  animation: orbit-label 0.4s var(--ease) both;
+  animation-delay: calc(var(--ci, 0) * 45ms + 150ms);
+}
+
+@keyframes orbit-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes orbit-label {
+  from {
+    opacity: 0;
+  }
+}
+
+/* the screen states what the machine is showing, or asks to be pointed at */
+.hub__hint {
+  display: -webkit-box;
+  max-width: 100%;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: hsl(var(--muted));
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.hub__base {
+  width: 116%;
+  height: clamp(0.35rem, 0.9vh, 0.5rem);
+  border: 1px solid hsl(var(--rule));
+  border-top: 0;
+  border-radius: 0 0 0.5rem 0.5rem;
+  background-color: hsl(var(--paper));
+}
+
+.orbit__nodes {
   margin: 0;
+  padding: 0;
+  list-style: none;
+  /* the list spans the whole sheet so the dots can ride it; only the dots
+     themselves should catch a click, or the sheet cannot be clicked at all */
+  pointer-events: none;
+}
+
+.node {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  transform: translate(-50%, -50%);
+}
+
+.node__dot {
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid hsl(var(--rule));
+  border-radius: 50%;
+  /* opaque, so the ring it rides is cut behind it */
+  background-color: hsl(var(--paper));
+  color: hsl(var(--muted));
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.06em;
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.node__dot:hover,
+.node__dot:focus-visible,
+.node[data-active] .node__dot {
+  border-color: hsl(var(--accent));
+  color: hsl(var(--accent));
+  transform: scale(1.08);
+}
+
+/* on a phone a dot becomes a row and the name carries it */
+.node__name {
+  display: none;
+}
+
+/* the record is the machine's screen opened out: the same hairline, the same
+   finer grid, big enough to read a whole project on */
+.orbit__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(60rem, 88%);
+  aspect-ratio: 16 / 10;
+  max-height: min(90%, 37rem);
+  padding: clamp(1rem, 2.4vh, 1.6rem) clamp(1.1rem, 2.6vw, 1.8rem);
+  /* some records run longer than the screen can hold: they scroll, with a bar
+     you can see */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--rule)) transparent;
+  border: 1px solid hsl(var(--rule));
+  background-color: hsl(var(--paper));
+  background-image:
+    linear-gradient(var(--fig-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--fig-rule) 1px, transparent 1px);
+  background-size: 1rem 1rem;
+  transform: translate(-50%, -50%);
+  animation: orbit-card 0.28s var(--ease) both;
+}
+
+/* the record's own bar: which project it is, and the way back out of it */
+.orbit__top {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.orbit__close {
+  color: hsl(var(--muted));
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.25s var(--ease);
+}
+
+.orbit__close:hover,
+.orbit__close:focus-visible {
+  color: hsl(var(--accent));
+}
+
+.orbit__head {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin-top: 0.5rem;
+}
+
+.orbit__art {
+  flex: 0 0 8.5rem;
+  aspect-ratio: 4 / 5;
+  padding: clamp(0.4rem, 1.2vh, 0.7rem);
+}
+
+.orbit__id {
+  min-width: 0;
+}
+
+@keyframes orbit-card {
+  from {
+    opacity: 0;
+  }
+}
+
+.orbit__count {
+  margin: 0;
+  color: hsl(var(--accent));
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.14em;
+}
+
+.orbit__title {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  line-height: 1.2;
+}
+
+.orbit__meta {
+  margin: 0.3rem 0 0;
   color: hsl(var(--muted));
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
@@ -1565,14 +1640,14 @@ html.is-staged .chapter__links {
   text-transform: uppercase;
 }
 
-.chapter__links {
-  display: flex;
-  gap: 1rem;
-  margin-top: 0.8rem;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.orbit__card .tags {
+  margin-top: 0.7rem;
+}
+
+.orbit__card .prose {
+  margin-top: 0.85rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
 }
 
 /* --- 04 · archive -------------------------------------------------------- */
@@ -1919,40 +1994,97 @@ html.is-staged .chapter__links {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* on a phone the chapter stacks instead of composing in layers */
-  html.is-staged .chapter {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    padding-top: 0.5rem;
+  /* the orbit reads as a banner with the projects listed under it: a dot is too
+     small a target on a phone and a card too wide to open beside one. Listed
+     that way it is taller than a frame, so this act does not pin here - it runs
+     as a plain section, like the acts that never pin */
+  html.is-staged .scene--work {
+    height: auto;
   }
 
-  html.is-staged .chapter__title,
-  html.is-staged .chapter__meta,
-  html.is-staged .chapter__tags,
-  html.is-staged .chapter .prose,
-  html.is-staged .chapter__links {
+  html.is-staged .scene--work .stage {
     position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .orbit__field {
+    height: 14rem;
+    min-height: 0;
+  }
+
+  .orbit__hub {
+    width: min(46%, 13rem);
+  }
+
+  .orbit__nodes {
+    position: static;
+    margin-top: 1.1rem;
+  }
+
+  .node {
+    position: static;
+    transform: none;
+  }
+
+  .node__dot {
+    display: flex;
+    gap: 0.8rem;
+    align-items: baseline;
+    width: 100%;
+    height: auto;
+    padding-block: 0.75rem;
+    border: 0;
+    border-top: 1px solid hsl(var(--rule));
+    border-radius: 0;
+    background: none;
+    color: hsl(var(--ink));
+    text-align: left;
+  }
+
+  .node[data-active] .node__dot {
+    border-top-color: hsl(var(--accent));
+    color: hsl(var(--accent));
+    transform: none;
+  }
+
+  .node__name {
+    display: inline;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    letter-spacing: 0;
+  }
+
+  /* relative, not static: the sheet's rings and machine are positioned, and
+     would otherwise paint over a card that follows them in the flow */
+  .orbit__card {
+    position: relative;
+    z-index: 1;
+    /* the screen is not held to a shape here: it runs the width of the phone
+       and as long as the record needs */
     top: auto;
     right: auto;
-    bottom: auto;
     left: auto;
+    width: auto;
+    aspect-ratio: auto;
+    max-height: none;
+    margin-top: 1.2rem;
+    overflow: visible;
+    transform: none;
+    animation: none;
   }
 
-  html.is-staged .chapter .prose {
-    max-width: 100%;
-    max-height: 38vh;
+  /* a card is the width of the phone, so the drawing goes above the text
+     rather than squeezing it into half the card */
+  .orbit__head {
+    flex-direction: column;
+    gap: 0.7rem;
   }
 
-  html.is-staged .chapter__links {
-    justify-content: flex-start;
+  .orbit__art {
+    flex: 0 0 auto;
+    width: min(60%, 11rem);
   }
-
-  html.is-staged .chapter__num,
-  html.is-staged .chapter__plate {
-    display: none;
-  }
-
 
   .is-staged .act--archive .panel {
     top: 0;
@@ -1994,10 +2126,6 @@ html.is-staged .chapter__links {
   [data-step] {
     opacity: 1;
   }
-
-  .movie__veil {
-    display: none;
-  }
 }
 
 /* --- reconciliation ------------------------------------------------------ */
@@ -2006,18 +2134,6 @@ html.is-staged .chapter__links {
 
 .stage {
   padding-block: clamp(3rem, 6vw, 4.5rem);
-}
-
-/* the movie is the one act that does not use a spread */
-.is-staged .movie {
-  position: absolute;
-  inset: 0;
-}
-
-/* the header sits above the movie's veil, which is a full-stage backdrop */
-.is-staged .scene--movie .hud {
-  position: relative;
-  z-index: 2;
 }
 
 /* the filter row sits under the record, so leave it room */
@@ -2065,7 +2181,14 @@ html.is-staged .chapter__links {
 
 @media (prefers-reduced-motion: reduce) {
   .panel__body > *,
-  .panel__glyph {
+  .panel__glyph,
+  .orbit__card {
+    animation: none;
+  }
+
+  /* the card still swaps drawings; it just does not draw them in */
+  .orbit__art .fig [data-draw],
+  .orbit__art .fig text {
     animation: none;
   }
 }

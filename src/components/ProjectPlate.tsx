@@ -3,12 +3,12 @@ import { box, circle, down, line, type Figure as FigureData } from "@/lib/figure
 import type { Project } from "@/types";
 
 /**
- * The plate that arrives first in a chapter of act 03: a schematic of what the
- * project is made of, drawn from its own vocabulary — the title and the tags in
- * projects.json. Keyed by project id, because each drawing is laid out by hand.
+ * The schematic act 03 draws on the machine's screen: what the project is made
+ * of, from its own vocabulary — the title and the tags in projects.json. Keyed
+ * by project id, because each drawing is laid out by hand.
  *
  * A project that has no drawing yet falls back to its tags as ruled rows, so
- * featuring another one does not leave the plate empty.
+ * featuring another one does not leave the screen empty.
  */
 
 /* 19 · the retrieval pipeline behind the adaptive learning platform */
