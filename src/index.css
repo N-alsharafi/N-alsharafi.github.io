@@ -1360,6 +1360,9 @@ html:not(.is-staged) .band__track > li:not([data-copy="0"]) {
 
 .orbit {
   position: relative;
+  /* how far the whole plane is tipped: the rings and the layer the dots ride
+     both turn by it, about the sheet's centre */
+  --tilt: -5deg;
   /* the screen carries a finer mesh of its own; the sheet has no frame any
      more, so the token that draws it lives here instead */
   --fig-rule: hsl(var(--rule) / 0.4);
@@ -1393,22 +1396,22 @@ html.is-staged .scene--work .stage {
   position: absolute;
   border: 1px solid hsl(var(--rule) / 0.7);
   border-radius: 50%;
+  transform: rotate(var(--tilt));
 }
 
+/* one tilt for the whole plane, the rings and the dots together: a dot placed
+   on an ellipse and then turned with its ring lands on it exactly */
 .orbit__rings span:nth-child(1) {
   inset: 6% 8%;
-  transform: rotate(-4deg);
 }
 
 .orbit__rings span:nth-child(2) {
   inset: 18% 20%;
   border-style: dashed;
-  transform: rotate(3deg);
 }
 
 .orbit__rings span:nth-child(3) {
   inset: 30% 32%;
-  transform: rotate(-7deg);
 }
 
 .orbit__hub {
@@ -1507,13 +1510,17 @@ html.is-staged .scene--work .stage {
   /* the list spans the whole sheet so the dots can ride it; only the dots
      themselves should catch a click, or the sheet cannot be clicked at all */
   pointer-events: none;
+  /* the same tilt as the rings, about the same centre, so a dot placed on an
+     ellipse in this layer sits on that ellipse on the sheet */
+  transform: rotate(var(--tilt));
 }
 
 .node {
   position: absolute;
   top: var(--y);
   left: var(--x);
-  transform: translate(-50%, -50%);
+  /* the number reads level even though the ring it rides is turned */
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--tilt)));
 }
 
 .node__dot {
@@ -2019,6 +2026,8 @@ html.is-staged .scene--work .stage {
 
   .orbit__nodes {
     position: static;
+    /* the projects are rows here, not dots on a ring: no tilt to carry */
+    transform: none;
     margin-top: 1.1rem;
   }
 

@@ -13,17 +13,20 @@ const COUNT = selected.length;
 
 /**
  * Where each project rides, as a share of the sheet. Newest nearest the machine,
- * oldest on the outer ring, so the years read outward from the laptop. Laid out
- * by hand, like the drawings: the rings are ellipses, so a dot is placed by eye
- * rather than by arithmetic.
+ * oldest on the outer ring, so the years read outward from the laptop.
+ *
+ * Each is a point on its ring - a parametric angle, x = 50 + a·cos, y = 50 +
+ * b·sin, with a and b the ring's semi-axes - so the dot sits on the line rather
+ * than beside it. The rings' shared tilt is applied to this whole layer, which
+ * turns about the same centre, so the alignment holds at any tilt.
  */
 const ORBIT: { x: string; y: string }[] = [
-  { x: "67%", y: "44%" },
-  { x: "33%", y: "44%" },
-  { x: "79%", y: "58%" },
-  { x: "21%", y: "58%" },
-  { x: "90%", y: "38%" },
-  { x: "10%", y: "38%" },
+  { x: "67.21%", y: "44.15%" },
+  { x: "32.79%", y: "44.15%" },
+  { x: "78.98%", y: "58.28%" },
+  { x: "21.02%", y: "58.28%" },
+  { x: "89.94%", y: "36.4%" },
+  { x: "10.06%", y: "36.4%" },
 ];
 
 /**
